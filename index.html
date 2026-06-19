@@ -1,0 +1,534 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <title>Luyện nghe PTE WFD</title>
+
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f3f5f7;
+      padding: 30px;
+    }
+
+    .box {
+      max-width: 750px;
+      margin: auto;
+      background: white;
+      padding: 25px;
+      border-radius: 15px;
+      box-shadow: 0 0 15px rgba(0,0,0,0.1);
+    }
+
+    h1 {
+      text-align: center;
+      color: #222;
+    }
+
+    .info {
+      font-size: 18px;
+      margin-bottom: 15px;
+    }
+
+    input {
+      width: 100%;
+      padding: 14px;
+      font-size: 20px;
+      margin-top: 10px;
+      border: 2px solid #ccc;
+      border-radius: 10px;
+      box-sizing: border-box;
+    }
+
+    button {
+      padding: 12px 18px;
+      font-size: 17px;
+      margin: 8px 5px 8px 0;
+      border: none;
+      border-radius: 10px;
+      cursor: pointer;
+      background: #007bff;
+      color: white;
+    }
+
+    button:hover {
+      opacity: 0.85;
+    }
+
+    .check {
+      background: #28a745;
+    }
+
+    .next {
+      background: #ff9800;
+    }
+
+    .prev {
+      background: #6f42c1;
+    }
+
+    .wrongBtn {
+      background: #dc3545;
+    }
+
+    .result {
+      font-size: 22px;
+      font-weight: bold;
+      margin-top: 15px;
+    }
+
+    .correct {
+      color: green;
+    }
+
+    .wrong {
+      color: red;
+    }
+
+    .answer {
+      margin-top: 10px;
+      font-size: 20px;
+      color: #333;
+      line-height: 1.6;
+    }
+
+    .score {
+      margin-top: 20px;
+      font-size: 18px;
+      background: #eef2ff;
+      padding: 10px;
+      border-radius: 10px;
+    }
+
+    .mode {
+      margin-top: 10px;
+      font-size: 17px;
+      color: #555;
+    }
+  </style>
+</head>
+
+<body>
+
+<div class="box">
+  <h1>Luyện nghe PTE WFD</h1>
+
+  <div class="info">
+    Câu: <span id="number">1</span> /
+    <span id="total"></span>
+  </div>
+
+  <div class="info">
+    Mỗi từ/cụm sẽ được đọc <b>5 lần</b>. Nghe xong hãy gõ lại.
+  </div>
+
+  <div class="mode" id="modeText">
+    Chế độ: Học bình thường
+  </div>
+
+  <button onclick="speakWord()">Nghe từ</button>
+  <button class="prev" onclick="prevWord()">Từ trước</button>
+  <button class="check" onclick="checkAnswer()">Kiểm tra</button>
+  <button class="next" onclick="nextWord()">Từ tiếp theo</button>
+  <button class="wrongBtn" onclick="reviewWrongWords()">Luyện lại từ sai</button>
+
+  <input
+    type="text"
+    id="userInput"
+    placeholder="Gõ từ bạn nghe được ở đây..."
+    autocomplete="off"
+  >
+
+  <div id="result" class="result"></div>
+  <div id="answer" class="answer"></div>
+
+  <div class="score">
+    Điểm đúng: <span id="score">0</span> /
+    <span id="done">0</span>
+    <br>
+    Số từ đang sai: <span id="wrongCount">0</span>
+  </div>
+</div>
+
+<script>
+  const words = [
+    "revolution",
+    "agricultural",
+    "man",
+    "men",
+    "woman",
+    "women",
+    "girl",
+    "girls",
+    "boy",
+    "boys",
+    "science",
+    "scientist",
+    "psychology",
+    "industry",
+    "system",
+    "systems",
+    "production",
+    "evidence",
+    "difference",
+    "differences",
+    "benefit",
+    "benefits",
+    "impact",
+    "ecosystem",
+    "ecosystems",
+    "global",
+    "global warming",
+    "climate change",
+    "humans",
+    "fish",
+    "meat",
+    "beef",
+    "frog",
+    "population",
+    "species",
+    "problems",
+    "culture",
+    "computer",
+    "world",
+    "aspect",
+    "aspects",
+    "part",
+    "parts",
+    "universe",
+    "universal",
+    "behavior",
+    "environment",
+    "energy",
+    "animal",
+    "animals",
+    "plant",
+    "plants",
+    "material",
+    "materials",
+    "Internet",
+    "electricity",
+    "atmosphere",
+    "information",
+    "device",
+    "devices",
+    "style",
+    "styles",
+    "technology",
+    "society",
+    "social",
+    "development",
+    "biology",
+    "factory",
+    "engineer",
+    "challenge",
+    "challenges",
+    "lifestyle",
+    "research",
+    "researcher",
+    "researchers",
+    "sea levels",
+    "missions",
+    "condition",
+    "conditions",
+    "skill",
+    "skills",
+    "history",
+    "air",
+    "nature",
+    "natural",
+    "economic",
+    "economy",
+    "newspaper",
+    "vehicle",
+    "memory",
+
+    "students",
+    "course",
+    "assignment",
+    "university",
+    "lecture",
+    "education",
+    "study",
+    "project",
+    "theory",
+    "government",
+    "opportunity",
+    "application",
+    "library",
+    "process",
+    "department",
+    "deadline",
+    "campus",
+    "parking",
+    "language",
+    "method",
+    "result",
+    "laboratory",
+    "creativity",
+    "policy",
+    "argument",
+    "psychologists",
+    "biologists",
+    "experiences",
+    "advantage",
+    "disadvantage",
+    "scholarship",
+    "individuals",
+    "globalization",
+    "phenomenon",
+    "business",
+    "businesses",
+    "experiments",
+    "representatives",
+    "professionals",
+    "experts",
+
+    "submit",
+    "encourage",
+    "develop",
+    "support",
+    "attend",
+    "provide",
+    "analyze",
+    "influence",
+    "argue",
+    "focus",
+
+    "required",
+    "held",
+    "related",
+    "submitted",
+    "supported",
+    "expected",
+    "permitted",
+    "provided",
+    "divided",
+    "designed",
+    "allowed",
+    "changed",
+    "encouraged",
+    "closed",
+    "assessed",
+    "transformed",
+    "qualified",
+    "found",
+    "used",
+    "defined",
+    "established",
+    "played",
+    "attracted",
+    "practiced",
+
+    "significant",
+    "academic",
+    "important",
+    "medical",
+    "economic",
+    "financial",
+    "practical",
+    "critical",
+    "educational",
+    "unemployment",
+    "comprehensive",
+    "responsible",
+    "available",
+    "scientific",
+    "undergraduate",
+    "graduate",
+    "postgraduate",
+    "predictable",
+    "unpredictable"
+  ];
+
+  let index = 0;
+  let score = 0;
+  let done = 0;
+  let checked = false;
+
+  let wrongIndexes = [];
+  let reviewMode = false;
+  let reviewPosition = 0;
+
+  document.getElementById("total").innerText = words.length;
+
+  function speakText(text) {
+    const utterance = new SpeechSynthesisUtterance(text);
+    utterance.lang = "en-US";
+    utterance.rate = 0.75;
+    utterance.pitch = 1;
+    utterance.volume = 1;
+
+    speechSynthesis.speak(utterance);
+  }
+
+  function speakWord() {
+    speechSynthesis.cancel();
+
+    let word = words[index];
+    let count = 0;
+
+    function repeatSpeak() {
+      if (count < 5) {
+        speakText(word);
+        count++;
+        setTimeout(repeatSpeak, 1800);
+      }
+    }
+
+    repeatSpeak();
+  }
+
+  function normalizeText(text) {
+    return text
+      .trim()
+      .toLowerCase()
+      .replace(/\s+/g, " ");
+  }
+
+  function checkAnswer() {
+    if (checked) {
+      return;
+    }
+
+    const userAnswer = normalizeText(document.getElementById("userInput").value);
+    const correctAnswer = normalizeText(words[index]);
+
+    const result = document.getElementById("result");
+    const answer = document.getElementById("answer");
+
+    if (userAnswer === correctAnswer) {
+      result.innerHTML = "ĐÚNG ✅";
+      result.className = "result correct";
+      answer.innerHTML = "";
+      score++;
+
+      wrongIndexes = wrongIndexes.filter(item => item !== index);
+
+    } else {
+      result.innerHTML = "SAI ❌";
+      result.className = "result wrong";
+      answer.innerHTML =
+        "Đáp án đúng: <b>" + words[index] + "</b><br>" +
+        "Bạn gõ: <b>" + userAnswer + "</b>";
+
+      if (!wrongIndexes.includes(index)) {
+        wrongIndexes.push(index);
+      }
+    }
+
+    done++;
+    checked = true;
+
+    updateDisplay();
+  }
+
+  function nextWord() {
+    if (reviewMode) {
+      if (wrongIndexes.length === 0) {
+        alert("Bạn đã làm đúng hết các từ sai.");
+        reviewMode = false;
+        reviewPosition = 0;
+        updateDisplay();
+        return;
+      }
+
+      reviewPosition++;
+
+      if (reviewPosition >= wrongIndexes.length) {
+        alert("Đã luyện hết danh sách từ sai. Nếu còn sai, bấm Luyện lại từ sai lần nữa.");
+        reviewMode = false;
+        reviewPosition = 0;
+        updateDisplay();
+        return;
+      }
+
+      index = wrongIndexes[reviewPosition];
+
+    } else {
+      if (index < words.length - 1) {
+        index++;
+      } else {
+        alert("Bạn đã học hết danh sách từ.");
+        return;
+      }
+    }
+
+    resetInput();
+  }
+
+  function prevWord() {
+    if (reviewMode) {
+      if (reviewPosition > 0) {
+        reviewPosition--;
+        index = wrongIndexes[reviewPosition];
+      } else {
+        alert("Đây là từ sai đầu tiên trong danh sách luyện lại.");
+        return;
+      }
+
+    } else {
+      if (index > 0) {
+        index--;
+      } else {
+        alert("Đây là từ đầu tiên.");
+        return;
+      }
+    }
+
+    resetInput();
+  }
+
+  function reviewWrongWords() {
+    if (wrongIndexes.length === 0) {
+      alert("Hiện tại bạn chưa có từ sai nào.");
+      return;
+    }
+
+    reviewMode = true;
+    reviewPosition = 0;
+    index = wrongIndexes[reviewPosition];
+
+    resetInput();
+
+    alert("Bắt đầu luyện lại các từ bạn đã gõ sai.");
+  }
+
+  function resetInput() {
+    checked = false;
+
+    document.getElementById("userInput").value = "";
+    document.getElementById("result").innerHTML = "";
+    document.getElementById("answer").innerHTML = "";
+
+    updateDisplay();
+
+    document.getElementById("userInput").focus();
+  }
+
+  function updateDisplay() {
+    document.getElementById("number").innerText = index + 1;
+    document.getElementById("score").innerText = score;
+    document.getElementById("done").innerText = done;
+    document.getElementById("wrongCount").innerText = wrongIndexes.length;
+
+    if (reviewMode) {
+      document.getElementById("modeText").innerText =
+        "Chế độ: Luyện lại từ sai";
+    } else {
+      document.getElementById("modeText").innerText =
+        "Chế độ: Học bình thường";
+    }
+  }
+
+  document.getElementById("userInput").addEventListener("keydown", function(event) {
+    if (event.key === "Enter") {
+      checkAnswer();
+    }
+  });
+
+  updateDisplay();
+</script>
+
+</body>
+</html>
